@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviso de Privacidad - Neon Life</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0e17;
+            --card-bg: rgba(16, 23, 38, 0.6);
+            --neon-cyan: #00f3ff;
+            --neon-purple: #a855f7;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --border-color: rgba(0, 243, 255, 0.15);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        h1, h2 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.2rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.4);
+            border-bottom: 2px solid rgba(0, 243, 255, 0.2);
+            padding-bottom: 15px;
+        }
+
+        h2 {
+            color: var(--neon-cyan);
+            font-size: 1.3rem;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        p, li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .contact-box {
+            background: rgba(168, 85, 247, 0.08);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .contact-box p {
+            margin: 0;
+            color: var(--text-primary);
+        }
+
+        .contact-box a {
+            color: var(--neon-purple);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .contact-box a:hover {
+            text-decoration: underline;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Aviso de Privacidad Simplificado</h1>
+        <p>Última actualización: <span class="highlight">Julio 2026</span></p>
+
+        <p>En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) de México, se presenta este Aviso de Privacidad para el juego móvil <strong>Neon Life</strong>.</p>
+
+        <h2>1. Responsable del Tratamiento de Datos</h2>
+        <p>El responsable directo del tratamiento de los datos personales recopilados es <span class="highlight">Pablo Besoy Trigueros</span> (en adelante, "el Desarrollador"), operando como persona física y con correo electrónico de contacto oficial <span class="highlight">pablobesoy@gmail.com</span>.</p>
+
+        <h2>2. Datos Personales Recabados</h2>
+        <p><strong>Neon Life</strong> es un simulador de vida interactivo de texto. El Desarrollador no cuenta con bases de datos ni servidores externos para almacenar información personal directa identificable (como nombres, contraseñas o números telefónicos). Sin embargo, se recaban los siguientes datos técnicos:</p>
+        <ul>
+            <li><span class="highlight">Datos del Dispositivo y Publicidad</span>: IDFA (Identifier for Advertisers) en iOS, identificadores de red y modelos de hardware recolectados única y exclusivamente por la red publicitaria <strong>Google AdMob</strong>.</li>
+            <li><span class="highlight">Progreso del Juego</span>: Las partidas guardadas, compras simuladas de coches y empresas bursátiles ficticias se almacenan de forma local en la memoria caché/almacenamiento del dispositivo del jugador mediante Capacitor/Web Storage.</li>
+        </ul>
+
+        <h2>3. Finalidad del Tratamiento</h2>
+        <p>La recopilación de datos de publicidad tiene como finalidades secundarias y primarias:</p>
+        <ul>
+            <li>Desplegar anuncios publicitarios móviles integrados (anuncios interactivos o recompensados) mediante la red de publicidad de Google AdMob.</li>
+            <li>Medir el rendimiento y comportamiento básico de la publicidad (clics, impresiones).</li>
+            <li>Gestionar el progreso local de tu partida de juego.</li>
+        </ul>
+
+        <h2>4. Consentimiento y Control del Usuario</h2>
+        <p>Al iniciar la aplicación por primera vez en iOS, se solicitará tu consentimiento explícito mediante la ventana de <strong>App Tracking Transparency (ATT)</strong> para el uso del identificador de publicidad con fines de personalización. Puedes revocar o modificar este permiso en cualquier momento desde los ajustes de privacidad de tu dispositivo móvil iOS.</p>
+
+        <h2>5. Transferencia de Datos</h2>
+        <p>El Desarrollador no vende, transfiere ni comercializa datos con terceros. Los identificadores de publicidad son procesados de forma automatizada y directa por <strong>Google AdMob</strong> de conformidad con sus propias políticas de privacidad.</p>
+
+        <h2>6. Derechos ARCO</h2>
+        <p>Como titular de tus datos personales, puedes ejercer tus derechos de Acceso, Rectificación, Cancelación u Oposición (Derechos ARCO) enviando una solicitud por escrito directamente al correo electrónico del Desarrollador.</p>
+
+        <div class="contact-box">
+            <p><strong>Contacto Principal:</strong></p>
+            <p>Para dudas, aclaraciones o soporte relacionado con tus datos, escribe a: <a href="mailto:pablobesoy@gmail.com">pablobesoy@gmail.com</a></p>
+        </div>
+
+        <div class="footer">
+            Neon Life Game &copy; 2026. Todos los derechos reservados.
+        </div>
+    </div>
+</body>
+</html>
