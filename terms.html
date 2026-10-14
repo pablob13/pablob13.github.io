@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TÃ©rminos de Servicio - Somdai</title>
+    <link rel="icon" type="image/png" href="assets/images/appicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: "#FAF8F5",
+                        oat: "#F3EFE9",
+                        charcoal: "#2E2C29",
+                        "stone-muted": "#757069",
+                        "stone-border": "#E6E0D5",
+                        olive: "#606C5A",
+                        terracotta: "#C28C73",
+                    },
+                    fontFamily: {
+                        outfit: ["Outfit", "sans-serif"],
+                        sans: ["Plus Jakarta Sans", "sans-serif"],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sand text-charcoal font-sans antialiased py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+        <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-muted hover:text-charcoal mb-8 transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Volver a Somdai</span>
+        </a>
+
+        <div class="bg-white border border-stone-border rounded-3xl p-8 sm:p-12 shadow-sm space-y-8">
+            <div class="border-b border-stone-border/60 pb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="assets/images/appicon.png" alt="Somdai Logo" class="w-10 h-10 rounded-xl">
+                    <span class="font-outfit text-2xl font-bold">Somdai.</span>
+                </div>
+                <h1 class="font-outfit text-3xl sm:text-4xl font-extrabold text-charcoal">TÃ©rminos de Servicio</h1>
+                <p class="text-xs text-stone-muted mt-2">Ãltima actualizaciÃ³n: 24 de agosto de 2026</p>
+            </div>
+
+            <div class="prose prose-stone max-w-none text-sm sm:text-base text-stone-muted space-y-6 leading-relaxed">
+                <p>
+                    Bienvenido a <strong>Somdai</strong>. Al utilizar nuestra AplicaciÃ³n, aceptas cumplir con estos TÃ©rminos de Servicio.
+                </p>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">1. DescripciÃ³n del Servicio</h2>
+                <p>
+                    Somdai es una plataforma diseÃ±ada para ayudar a los usuarios a crear y compartir listas de deseos (bucket lists), planificar metas, realizar un seguimiento visual de sus ahorros en pareja o grupos, y guardar recuerdos ("Momentos") con comentarios y fotos.
+                </p>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">2. Contenido Generado por el Usuario (Apple Guideline 1.2)</h2>
+                <p>
+                    Somdai permite a los usuarios compartir fotos, textos, comentarios y listas con su pareja, amigos o grupos. Eres el Ãºnico responsable del contenido que publicas.
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>ProhibiciÃ³n:</strong> Queda terminantemente prohibido publicar contenido ofensivo, difamatorio, de odio, obsceno o que infrinja derechos de autor.</li>
+                    <li><strong>Reporte de Abuso:</strong> Si detectas contenido inapropiado, puedes reportarlo a <strong>pablo@okanpro.com</strong> y tomaremos medidas en un plazo mÃ¡ximo de 24 horas.</li>
+                    <li><strong>Bloqueo y EliminaciÃ³n:</strong> Puedes desvincular o bloquear a cualquier usuario en cualquier momento.</li>
+                </ul>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">3. Cuentas y Seguridad</h2>
+                <p>
+                    Eres responsable de proteger el acceso a tu cuenta y a tu dispositivo.
+                </p>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">4. LimitaciÃ³n de Responsabilidad</h2>
+                <p>
+                    Somdai se proporciona "tal cual". El mÃ³dulo de ahorro es una herramienta de organizaciÃ³n personal y visual, no constituye una entidad financiera ni asesoramiento de inversiÃ³n.
+                </p>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">5. Contacto</h2>
+                <p>
+                    Para cualquier consulta sobre estos TÃ©rminos, contÃ¡ctanos en:
+                    <a href="mailto:pablo@okanpro.com" class="font-bold text-terracotta underline ml-1">pablo@okanpro.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

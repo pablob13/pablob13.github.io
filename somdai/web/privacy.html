@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidad - Somdai</title>
+    <link rel="icon" type="image/png" href="assets/images/appicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: '#FAF8F5',
+                        oat: '#F3EFE9',
+                        charcoal: '#2E2C29',
+                        'stone-muted': '#757069',
+                        'stone-border': '#E6E0D5',
+                        olive: '#606C5A',
+                        terracotta: '#C28C73',
+                    },
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-sand text-charcoal font-sans antialiased py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto">
+        <a href="index.html" class="inline-flex items-center gap-2 text-sm font-semibold text-stone-muted hover:text-charcoal mb-8 transition-colors">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Volver a Somdai</span>
+        </a>
+
+        <div class="bg-white border border-stone-border rounded-3xl p-8 sm:p-12 shadow-sm space-y-8">
+            <div class="border-b border-stone-border/60 pb-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <img src="assets/images/appicon.png" alt="Somdai Logo" class="w-10 h-10 rounded-xl">
+                    <span class="font-outfit text-2xl font-bold">Somdai.</span>
+                </div>
+                <h1 class="font-outfit text-3xl sm:text-4xl font-extrabold text-charcoal">Política de Privacidad</h1>
+                <p class="text-xs text-stone-muted mt-2">Última actualización: 24 de agosto de 2026</p>
+            </div>
+
+            <div class="prose prose-stone max-w-none text-sm sm:text-base text-stone-muted space-y-6 leading-relaxed">
+                <p>
+                    En Somdai, nos tomamos muy en serio tu privacidad. Esta Política de Privacidad describe cómo recopilamos, utilizamos, almacenamos y protegemos tu información personal cuando utilizas nuestra aplicación móvil <strong>Somdai</strong>.
+                </p>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">1. Información que Recopilamos</h2>
+                <p>Para proporcionarte los servicios de la Aplicación (listas de deseos compartidas, sincronización en tiempo real y registro de ahorros), recopilamos la siguiente información:</p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Información de Registro:</strong> Correo electrónico, contraseña, nombre completo y nombre de usuario.</li>
+                    <li><strong>Información de Perfil:</strong> Foto de perfil (avatar) y datos que decidas compartir.</li>
+                    <li><strong>Información de Relación y Red:</strong> El ID de sincronización para vincular tu cuenta con la de tu pareja, amigos agregados y grupos de viaje (Tribus).</li>
+                    <li><strong>Contenido del Usuario:</strong> Elementos de tu lista de deseos (bucket items), notas de ahorro, transacciones de ahorro, tareas de metas, momentos completados, comentarios y fotos asociadas a momentos.</li>
+                    <li><strong>Información del Mapa:</strong> Países que marcas como visitados.</li>
+                </ul>
+                <p class="text-xs bg-sand p-3.5 rounded-xl border border-stone-border text-charcoal font-medium">
+                    <strong>Nota:</strong> No recopilamos geolocalización precisa en segundo plano sin tu consentimiento expreso.
+                </p>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">2. Cómo Utilizamos tu Información</h2>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li>Crear y gestionar tu cuenta de usuario de forma segura.</li>
+                    <li>Sincronizar tus listas de metas y ahorros en tiempo real con tu pareja, amigos y grupos autorizados.</li>
+                    <li>Mostrar tu historial de viajes en un mapa interactivo dentro de tu perfil.</li>
+                    <li>Mejorar la estabilidad, el rendimiento y las características de la Aplicación.</li>
+                </ul>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">3. Compartición de Datos</h2>
+                <p>
+                    <strong>Somdai no vende tus datos personales a terceros.</strong> Tus datos se comparten únicamente de la siguiente manera:
+                </p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Tu pareja / Amigos / Grupos:</strong> Con las personas que elijas vincular mediante ID, quienes podrán ver tus metas compartidas, ahorros conjuntos, comentarios y momentos completados.</li>
+                    <li><strong>Proveedores de Servicios:</strong> Almacenamos tus datos de forma segura en <strong>Supabase</strong> (proveedor de base de datos y autenticación con cifrado de alto nivel).</li>
+                </ul>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">4. Retención y Eliminación de Datos (Directrices de Apple)</h2>
+                <p>Tienes derecho en cualquier momento a acceder, modificar o eliminar tu información personal:</p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Modificación:</strong> Puedes actualizar tu nombre, nombre de usuario y foto de perfil en los Ajustes de la app.</li>
+                    <li><strong>Eliminación Definitiva de Cuenta:</strong> Puedes eliminar tu cuenta de forma inmediata desde la app (Ajustes > Cuenta y Legal > Eliminar Cuenta). Al confirmar, tu usuario y todos tus datos se borran definitivamente de nuestros servidores activos.</li>
+                </ul>
+
+                <h2 class="font-outfit text-xl font-bold text-charcoal pt-4">5. Contacto</h2>
+                <p>
+                    Si tienes alguna duda o solicitud sobre privacidad, escríbenos directamente a:
+                    <a href="mailto:pablo@okanpro.com" class="font-bold text-terracotta underline ml-1">pablo@okanpro.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

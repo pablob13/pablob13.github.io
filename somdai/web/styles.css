@@ -1,0 +1,233 @@
+/* Somdai Web Styles - Japandi & Warm Minimalist Luxury */
+
+:root {
+    --color-sand: #FAF8F5;
+    --color-sand-dark: #F3EFE9;
+    --color-charcoal: #2E2C29;
+    --color-stone-muted: #757069;
+    --color-stone-border: #E6E0D5;
+    --color-olive: #606C5A;
+    --color-olive-dark: #475242;
+    --color-terracotta: #C28C73;
+    --color-clay: #AB745B;
+    --color-mist: #8FA2B2;
+    --color-lavender: #A393B5;
+    --color-peach: #D9A08B;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--color-sand);
+    color: var(--color-charcoal);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6, .font-outfit {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Glassmorphism Styles */
+.glass-nav {
+    background: rgba(250, 248, 245, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-nav.scrolled {
+    background: rgba(250, 248, 245, 0.94);
+    box-shadow: 0 10px 30px rgba(46, 44, 41, 0.06);
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-tag {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Ambient Glowing Background Elements */
+.ambient-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.glow-1 {
+    top: 5%;
+    right: 5%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(194, 140, 115, 0.22) 0%, rgba(250, 248, 245, 0) 70%);
+    animation: pulseGlow 14s infinite ease-in-out alternate;
+}
+
+.glow-2 {
+    top: 35%;
+    left: -5%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(96, 108, 90, 0.18) 0%, rgba(250, 248, 245, 0) 70%);
+    animation: pulseGlow 18s infinite ease-in-out alternate-reverse;
+}
+
+.glow-3 {
+    top: 70%;
+    right: -5%;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, rgba(163, 147, 181, 0.18) 0%, rgba(250, 248, 245, 0) 70%);
+    animation: pulseGlow 16s infinite ease-in-out alternate;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); }
+    50% { transform: scale(1.1) translate(20px, 30px); }
+    100% { transform: scale(0.95) translate(-20px, -15px); }
+}
+
+/* Typography Gradient */
+.text-gradient {
+    background: linear-gradient(135deg, #2E2C29 30%, #C28C73 80%, #606C5A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Phone Mockup Styling */
+.mockup-shadow {
+    box-shadow: 0 25px 60px -15px rgba(46, 44, 41, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+/* Floating Badges */
+.floating-badge {
+    position: absolute;
+    z-index: 25;
+    animation: floatBadge 6s ease-in-out infinite;
+}
+
+.badge-top-left {
+    top: 15%;
+    left: -35px;
+    animation-delay: 0s;
+}
+
+.badge-bottom-right {
+    bottom: 20%;
+    right: -35px;
+    animation-delay: 3s;
+}
+
+@keyframes floatBadge {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Bento Card Hover */
+.bento-card {
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.bento-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Showcase Tabs */
+.showcase-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-stone-muted);
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-stone-border);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.showcase-tab:hover {
+    color: var(--color-charcoal);
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--color-charcoal);
+}
+
+.showcase-tab.active {
+    color: #ffffff;
+    background: var(--color-charcoal);
+    border-color: var(--color-charcoal);
+    box-shadow: 0 4px 14px rgba(46, 44, 41, 0.2);
+}
+
+/* Form Inquiry Pill Buttons */
+.form-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-stone-muted);
+    background: var(--color-sand);
+    border: 1px solid var(--color-stone-border);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.form-pill-btn:hover {
+    color: var(--color-charcoal);
+    border-color: var(--color-terracotta);
+}
+
+.form-pill-btn.active {
+    color: #ffffff;
+    background: var(--color-terracotta);
+    border-color: var(--color-terracotta);
+    box-shadow: 0 4px 12px rgba(194, 140, 115, 0.3);
+}
+
+/* Partner Card */
+.partner-card {
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.partner-card:hover {
+    transform: translateY(-5px);
+}
+
+/* FAQ Icon Animation */
+.faq-toggle.active .faq-icon {
+    transform: rotate(180deg);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-sand);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-stone-border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-stone-muted);
+}

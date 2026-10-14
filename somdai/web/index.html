@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somdai - Convierte tus sueños en historias compartidas | App iOS</title>
+    <meta name="description" content="La app definitiva para descubrir, planificar y vivir tus mayores aventuras en pareja o con amigos. Bucket list colaborativa, metas de ahorro conjuntas, mapa rascable y retos gastronómicos.">
+    <meta name="keywords" content="Somdai, bucket list app, lista de deseos parejas, metas de ahorro, app viajes, retos en pareja, experiencias michelin, mapa rascable">
+    <meta name="author" content="Somdai">
+    
+    <!-- Open Graph / Facebook / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Somdai - Tus sueños compartidos en un solo lugar">
+    <meta property="og:description" content="Bucket list colaborativa, metas de ahorro en pareja o amigos, mapas interactivos y recuerdos para toda la vida.">
+    <meta property="og:image" content="assets/images/app_feature_banner.png">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Somdai - Bucket List & Metas de Ahorro">
+    <meta name="twitter:description" content="Descubre, planifica y vive tus mayores aventuras con las personas que más quieres.">
+    <meta name="twitter:image" content="assets/images/app_feature_banner.png">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/appicon.png">
+    <link rel="apple-touch-icon" href="assets/images/appicon.png">
+
+    <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind CSS Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sand: {
+                            DEFAULT: '#FAF8F5',
+                            dark: '#F3EFE9',
+                        },
+                        oat: '#F3EFE9',
+                        charcoal: '#2E2C29',
+                        'stone-muted': '#757069',
+                        'stone-border': '#E6E0D5',
+                        olive: '#606C5A',
+                        'olive-dark': '#475242',
+                        terracotta: '#C28C73',
+                        clay: '#AB745B',
+                        mist: '#8FA2B2',
+                        lavender: '#A393B5',
+                        peach: '#D9A08B'
+                    },
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-sand text-charcoal antialiased selection:bg-terracotta/20 selection:text-terracotta">
+
+    <!-- Ambient Gradient Background Elements -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="ambient-glow glow-1"></div>
+        <div class="ambient-glow glow-2"></div>
+        <div class="ambient-glow glow-3"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex items-center justify-between glass-nav rounded-2xl px-5 py-3 border border-stone-border/60">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <img src="assets/images/appicon.png" alt="Somdai Logo" class="w-10 h-10 rounded-xl shadow-sm group-hover:scale-105 transition-transform duration-300">
+                <span class="font-outfit text-2xl font-bold tracking-tight text-charcoal flex items-center">
+                    Somdai<span class="text-terracotta">.</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-muted">
+                <a href="#bondades" class="hover:text-charcoal transition-colors">Bondades</a>
+                <a href="#experiencia" class="hover:text-charcoal transition-colors">Experiencia</a>
+                <a href="#partners" class="hover:text-charcoal transition-colors flex items-center gap-1.5 font-semibold text-terracotta">
+                    <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+                    Para Marcas & Partners
+                </a>
+                <a href="#faq" class="hover:text-charcoal transition-colors">Preguntas</a>
+            </nav>
+
+            <!-- Nav Actions -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="#contacto" class="btn-secondary text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl border border-stone-border hover:border-charcoal transition-all">
+                    Contactar
+                </a>
+                <a href="#descargar" class="btn-primary flex items-center gap-2 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-xl bg-charcoal text-sand hover:bg-black transition-all shadow-md hover:shadow-lg">
+                    <i data-lucide="apple" class="w-4 h-4"></i>
+                    <span>Descargar iOS</span>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-charcoal hover:bg-stone-card rounded-xl transition-colors" aria-label="Abrir Menú">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-7xl mx-auto mt-2 glass-card rounded-2xl p-5 border border-stone-border shadow-xl">
+            <div class="flex flex-col gap-4 text-base font-medium">
+                <a href="#bondades" class="mobile-nav-link py-2 hover:text-terracotta">Bondades</a>
+                <a href="#experiencia" class="mobile-nav-link py-2 hover:text-terracotta">Experiencia</a>
+                <a href="#partners" class="mobile-nav-link py-2 text-terracotta font-semibold flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Marcas & Anunciantes
+                </a>
+                <a href="#faq" class="mobile-nav-link py-2 hover:text-terracotta">Preguntas Frecuentes</a>
+                <hr class="border-stone-border my-1">
+                <a href="#contacto" class="mobile-nav-link btn-secondary text-center py-2.5 rounded-xl border border-stone-border">
+                    Propuesta de Alianza
+                </a>
+                <a href="#descargar" class="mobile-nav-link btn-primary text-center py-2.5 rounded-xl bg-charcoal text-sand flex items-center justify-center gap-2">
+                    <i data-lucide="apple" class="w-4 h-4"></i> Descargar en App Store
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-28">
+
+        <!-- HERO SECTION -->
+        <section class="relative min-h-[85vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-8 pb-16 overflow-hidden">
+            <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left space-y-6">
+                    
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-tag border border-stone-border/80 text-xs sm:text-sm font-semibold text-olive shadow-xs">
+                        <span class="flex h-2 w-2 rounded-full bg-olive animate-ping"></span>
+                        <span class="text-charcoal font-medium">✨ La App de Bucket List con diseño Japandi para iOS</span>
+                    </div>
+
+                    <h1 class="font-outfit text-4xl sm:text-6xl lg:text-6xl font-extrabold tracking-tight text-charcoal leading-[1.12]">
+                        Convierte tus sueños en <span class="text-gradient">historias compartidas.</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-stone-muted max-w-2xl font-normal leading-relaxed">
+                        Crea tu lista de deseos, sincroniza metas en tiempo real con tu pareja o amigos, ahorra conjuntamente para tu próxima gran aventura y descubre planes inolvidables.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto pt-2">
+                        <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-charcoal text-sand hover:bg-black font-semibold text-base shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 group">
+                            <i data-lucide="apple" class="w-6 h-6 group-hover:scale-110 transition-transform"></i>
+                            <div class="text-left">
+                                <div class="text-[10px] uppercase tracking-wider font-light text-stone-300 leading-none">Disponible en</div>
+                                <div class="text-base font-bold leading-tight">App Store</div>
+                            </div>
+                        </a>
+
+                        <a href="#partners" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl glass-card border border-stone-border hover:border-terracotta text-charcoal hover:text-terracotta font-semibold text-base hover:-translate-y-0.5 transition-all duration-300">
+                            <i data-lucide="briefcase" class="w-5 h-5 text-terracotta"></i>
+                            <span>Para Marcas & Partners</span>
+                        </a>
+                    </div>
+
+                    <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-stone-muted">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-olive"></i>
+                            <span>Sincronización en directo</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-olive"></i>
+                            <span>100% Privado y Seguro</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-olive"></i>
+                            <span>Estética Japandi & Zen</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Hero Showcase -->
+                <div class="lg:col-span-5 relative flex items-center justify-center">
+                    
+                    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-terracotta/25 via-olive/20 to-lavender/30 blur-3xl -z-10"></div>
+
+                    <div class="floating-badge badge-top-left hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl glass-card border border-white/80 shadow-xl">
+                        <div class="w-10 h-10 rounded-full bg-olive/15 text-olive flex items-center justify-center font-bold">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-stone-muted font-medium">Sincronizado con</div>
+                            <div class="text-xs font-bold text-charcoal">Mi Pareja & Tribu ✈️</div>
+                        </div>
+                    </div>
+
+                    <div class="floating-badge badge-bottom-right hidden sm:flex items-center gap-3 px-4 py-3 rounded-2xl glass-card border border-white/80 shadow-xl">
+                        <div class="w-10 h-10 rounded-full bg-terracotta/15 text-terracotta flex items-center justify-center font-bold">
+                            <i data-lucide="piggy-bank" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="text-[11px] text-stone-muted font-medium">Meta Japón 2027</div>
+                            <div class="text-xs font-bold text-terracotta">1.850€ / 2.500€ (74%)</div>
+                        </div>
+                    </div>
+
+                    <div class="relative mockup-shadow rounded-[50px] p-3 bg-gradient-to-b from-stone-800 via-stone-900 to-black max-w-[310px] sm:max-w-[330px] border-4 border-stone-700/80">
+                        <div class="absolute top-6 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-20 flex items-center justify-between px-3">
+                            <div class="w-2.5 h-2.5 rounded-full bg-stone-900/80 border border-stone-800"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-stone-900/80 border border-stone-800"></div>
+                        </div>
+
+                        <div class="relative overflow-hidden rounded-[40px] bg-sand aspect-[9/19.5]">
+                            <img id="hero-phone-img" src="assets/images/1_dashboard_real.png" alt="Somdai Dashboard App" class="w-full h-full object-cover object-top transition-opacity duration-500">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STATS BAR -->
+        <section class="border-y border-stone-border/60 bg-oat/50 backdrop-blur-sm py-8 px-4">
+            <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="space-y-1">
+                    <div class="font-outfit text-3xl sm:text-4xl font-extrabold text-charcoal">100%</div>
+                    <div class="text-xs sm:text-sm text-stone-muted font-medium">Sincronización en Pareja</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-outfit text-3xl sm:text-4xl font-extrabold text-olive">+150</div>
+                    <div class="text-xs sm:text-sm text-stone-muted font-medium">Experiencias & Retos Únicos</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-outfit text-3xl sm:text-4xl font-extrabold text-terracotta">200+</div>
+                    <div class="text-xs sm:text-sm text-stone-muted font-medium">Países en el Mapa Rascable</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-outfit text-3xl sm:text-4xl font-extrabold text-charcoal">0€</div>
+                    <div class="text-xs sm:text-sm text-stone-muted font-medium">Comisiones de Ahorro</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BONDAES / BENTO GRID -->
+        <section id="bondades" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-olive/10 text-olive text-xs font-semibold tracking-wide uppercase">
+                    <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+                    Las Bondades de Somdai
+                </div>
+                <h2 class="font-outfit text-3xl sm:text-5xl font-extrabold text-charcoal tracking-tight">
+                    Diseñada para inspirarte a vivir, no a perderte en la pantalla.
+                </h2>
+                <p class="text-stone-muted text-base sm:text-lg">
+                    Cada detalle está pensado bajo una filosofía Japandi: orden, serenidad y foco en lo verdaderamente valioso.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-6">
+
+                <!-- Card 1: Bucket Lists Colaborativas -->
+                <div class="lg:col-span-7 bento-card p-8 rounded-3xl flex flex-col justify-between group overflow-hidden relative border border-stone-border bg-white shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="relative z-10 space-y-4 max-w-md">
+                        <div class="w-12 h-12 rounded-2xl bg-olive/10 text-olive flex items-center justify-center">
+                            <i data-lucide="list-todo" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-outfit text-2xl sm:text-3xl font-bold text-charcoal">
+                            Listas de Deseos Compartidas en Tiempo Real
+                        </h3>
+                        <p class="text-stone-muted text-sm sm:text-base leading-relaxed">
+                            Vincula tu cuenta con tu pareja, mejores amigos o grupo de viaje. Cada vez que a uno se le ocurra un sueño, una escapada o un restaurante, aparecerá al instante en ambos teléfonos.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 relative rounded-2xl overflow-hidden border border-stone-border/70 bg-sand p-4 shadow-inner">
+                        <div class="flex items-center justify-between pb-3 border-b border-stone-border/60 text-xs font-medium text-stone-muted">
+                            <span class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-olive"></span>
+                                Sincronización Activa (Pablo & María)
+                            </span>
+                            <span class="text-olive font-bold">En Vivo</span>
+                        </div>
+                        <div class="mt-3 space-y-2 text-xs">
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-stone-border/50">
+                                <span class="font-medium text-charcoal">🍣 Cena Omakase en Tokio</span>
+                                <span class="px-2 py-0.5 rounded-md bg-terracotta/15 text-terracotta font-semibold">Gastro</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-stone-border/50">
+                                <span class="font-medium text-charcoal">🌋 Ver la Aurora Boreal en Islandia</span>
+                                <span class="px-2 py-0.5 rounded-md bg-mist/20 text-mist font-semibold">Viaje</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Metas de Ahorro Conjuntas -->
+                <div class="lg:col-span-5 bento-card p-8 rounded-3xl flex flex-col justify-between group relative border border-stone-border bg-white shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center">
+                            <i data-lucide="wallet" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-outfit text-2xl font-bold text-charcoal">
+                            Metas de Ahorro Transparentes
+                        </h3>
+                        <p class="text-stone-muted text-sm leading-relaxed">
+                            Ahorrar para viajar nunca fue tan gratificante. Asigna un objetivo financiero a cada meta, registra aportaciones individuales y observa la barra de progreso crecer juntos.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 p-5 rounded-2xl bg-sand border border-stone-border/60">
+                        <div class="flex justify-between items-center text-xs font-semibold mb-2">
+                            <span class="text-charcoal">Fondo Escapada a Roma</span>
+                            <span class="text-terracotta">750€ de 1.000€</span>
+                        </div>
+                        <div class="w-full h-3.5 rounded-full bg-stone-border/50 overflow-hidden p-0.5">
+                            <div class="h-full rounded-full bg-gradient-to-r from-terracotta to-clay w-3/4 transition-all duration-1000"></div>
+                        </div>
+                        <div class="mt-3 flex justify-between text-[11px] text-stone-muted">
+                            <span>Aportado por Ti: 400€</span>
+                            <span>Aportado por Pareja: 350€</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Retos & Experiencias Michelin -->
+                <div class="lg:col-span-4 bento-card p-8 rounded-3xl flex flex-col justify-between border border-stone-border bg-white shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-lavender/20 text-charcoal flex items-center justify-center">
+                            <i data-lucide="utensils" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-outfit text-xl font-bold text-charcoal">
+                            Retos & Guía Michelin
+                        </h3>
+                        <p class="text-stone-muted text-sm leading-relaxed">
+                            Descubre colecciones curadas de retos para parejas, restaurantes con estrella Michelin y experiencias impulsadas por la comunidad.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center gap-2 text-xs font-semibold text-charcoal">
+                        <span class="px-3 py-1 rounded-lg bg-sand border border-stone-border">⭐ Estrellas Michelin</span>
+                        <span class="px-3 py-1 rounded-lg bg-sand border border-stone-border">🎟️ Ticketmaster</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Mapa Rascable Interactivo -->
+                <div class="lg:col-span-4 bento-card p-8 rounded-3xl flex flex-col justify-between border border-stone-border bg-white shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-mist/20 text-charcoal flex items-center justify-center">
+                            <i data-lucide="map" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-outfit text-xl font-bold text-charcoal">
+                            Mapa de Países Rascable
+                        </h3>
+                        <p class="text-stone-muted text-sm leading-relaxed">
+                            Tu pasaporte interactivo. Marca cada país que has visitado y desbloquea estadísticas visuales de tu porcentaje del mundo recorrido.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center justify-between text-xs font-semibold text-stone-muted">
+                        <span>🌍 24 Países Visitados</span>
+                        <span class="text-olive font-bold">12.3% del Mundo</span>
+                    </div>
+                </div>
+
+                <!-- Card 5: Álbum & Cápsulas de Recuerdos -->
+                <div class="lg:col-span-4 bento-card p-8 rounded-3xl flex flex-col justify-between border border-stone-border bg-white shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-peach/30 text-charcoal flex items-center justify-center">
+                            <i data-lucide="camera" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-outfit text-xl font-bold text-charcoal">
+                            Scrapbook & Momentos
+                        </h3>
+                        <p class="text-stone-muted text-sm leading-relaxed">
+                            Cuando completas un sueño, guarda fotos, fecha y comentarios íntimos. Un baúl de recuerdos para revivir cuando quieras.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center gap-2 text-xs text-stone-muted font-medium">
+                        <i data-lucide="lock" class="w-4 h-4 text-olive"></i>
+                        <span>Privacidad y almacenamiento cifrado</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTERACTIVE APP TOUR -->
+        <section id="experiencia" class="py-24 px-4 sm:px-6 lg:px-8 bg-sand-dark/40 border-y border-stone-border/60">
+            <div class="max-w-7xl mx-auto">
+                
+                <div class="text-center max-w-3xl mx-auto mb-14 space-y-4">
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-terracotta/10 text-terracotta text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                        Recorrido Visual
+                    </div>
+                    <h2 class="font-outfit text-3xl sm:text-5xl font-extrabold text-charcoal tracking-tight">
+                        Explora la Experiencia Somdai
+                    </h2>
+                    <p class="text-stone-muted text-base sm:text-lg">
+                        Haz clic en cada pestaña para descubrir cómo funciona cada rincón de la aplicación.
+                    </p>
+                </div>
+
+                <!-- Showcase Tabs Buttons -->
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12">
+                    <button class="showcase-tab active" data-screen="1_dashboard_real.png" data-title="Dashboard de Deseos" data-desc="Tus metas organizadas por categorías con acceso rápido a las prioridades compartidas y filtro intuitivo.">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="showcase-tab" data-screen="2_savings_real.png" data-title="Gestor de Ahorros Conjuntos" data-desc="Crea un fondo para cada viaje y visualiza cada aportación con barras de progreso inteligentes y sin complicaciones.">
+                        <i data-lucide="piggy-bank" class="w-4 h-4"></i>
+                        <span>Ahorros</span>
+                    </button>
+                    <button class="showcase-tab" data-screen="2_challenges_real.png" data-title="Desafíos & Retos" data-desc="Colecciones de retos en pareja, experiencias gastronómicas exclusivas y actividades para salir de la rutina.">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                        <span>Retos & Planes</span>
+                    </button>
+                    <button class="showcase-tab" data-screen="3_discover_real.png" data-title="Inspiración & Descubrimiento" data-desc="Generador de ideas con inteligencia artificial, restaurantes con estrella Michelin y conciertos recomendados.">
+                        <i data-lucide="compass" class="w-4 h-4"></i>
+                        <span>Descubrir</span>
+                    </button>
+                    <button class="showcase-tab" data-screen="4_profile_real.png" data-title="Perfil & Mapa de Viajes" data-desc="Tu mapa de países interactivo, estadísticas de aventuras completadas y gestión de sincronización con tu tribu.">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                        <span>Perfil & Mapa</span>
+                    </button>
+                </div>
+
+                <!-- Showcase Interactive Display -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center max-w-5xl mx-auto glass-card p-6 sm:p-12 rounded-[40px] border border-stone-border shadow-lg">
+                    
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative mockup-shadow rounded-[46px] p-2.5 bg-stone-900 border-4 border-stone-700/80 max-w-[280px] sm:max-w-[300px]">
+                            <div class="relative overflow-hidden rounded-[38px] bg-sand aspect-[9/19.5]">
+                                <img id="showcase-mockup-img" src="assets/images/1_dashboard_real.png" alt="Pantalla de Somdai" class="w-full h-full object-cover object-top transition-all duration-300">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-6 text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-olive/15 text-olive text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-olive"></span>
+                            <span id="showcase-pill">Módulo Principal</span>
+                        </div>
+                        <h3 id="showcase-title" class="font-outfit text-3xl sm:text-4xl font-extrabold text-charcoal">
+                            Dashboard de Deseos
+                        </h3>
+                        <p id="showcase-desc" class="text-stone-muted text-base sm:text-lg leading-relaxed">
+                            Tus metas organizadas por categorías con acceso rápido a las prioridades compartidas y filtro intuitivo.
+                        </p>
+
+                        <div class="space-y-3 pt-2">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="sparkle" class="w-5 h-5 text-terracotta shrink-0 mt-0.5"></i>
+                                <span class="text-sm sm:text-base text-charcoal font-medium">Interacción táctil ultra-fluida optimizada para iOS 17 & 18.</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="sparkle" class="w-5 h-5 text-terracotta shrink-0 mt-0.5"></i>
+                                <span class="text-sm sm:text-base text-charcoal font-medium">Categorías cromáticas Japandi para una lectura clara.</span>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="sparkle" class="w-5 h-5 text-terracotta shrink-0 mt-0.5"></i>
+                                <span class="text-sm sm:text-base text-charcoal font-medium">Sincronización instantánea en la nube (Supabase).</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-4">
+                            <a href="#descargar" class="inline-flex items-center gap-2 font-semibold text-charcoal hover:text-terracotta transition-colors group">
+                                <span>Pruébalo gratis en tu iPhone</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ⭐ SECCIÓN PARA MARCAS, PARTNERS & ANUNCIANTES -->
+        <section id="partners" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto relative">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-terracotta/15 text-terracotta text-xs sm:text-sm font-bold tracking-wide uppercase">
+                    <i data-lucide="briefcase" class="w-4 h-4"></i>
+                    Para Empresas, Marcas & Creadores
+                </div>
+                <h2 class="font-outfit text-3xl sm:text-5xl font-extrabold text-charcoal tracking-tight">
+                    Llega a viajeros y parejas en el momento de mayor intención.
+                </h2>
+                <p class="text-stone-muted text-base sm:text-lg leading-relaxed">
+                    Nuestra comunidad no solo sueña: <strong>está ahorrando y planificando activamente su próxima experiencia</strong>. Ofrecemos formatos de patrocinio orgánicos y de alto impacto para negocios afines.
+                </p>
+            </div>
+
+            <!-- 4 Partnership Formats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                
+                <!-- Format 1 -->
+                <div class="partner-card p-6 rounded-3xl border border-stone-border bg-white flex flex-col justify-between hover:border-terracotta shadow-xs hover:shadow-lg transition-all duration-300">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-terracotta/10 text-terracotta flex items-center justify-center">
+                            <i data-lucide="flame" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-outfit text-xl font-bold text-charcoal">Retos & Destinos Patrocinados</h3>
+                        <p class="text-stone-muted text-xs sm:text-sm leading-relaxed">
+                            Integra tu hotel boutique, aerolínea, restaurante o actividad turística dentro de nuestros desafíos oficiales de la app ("Descubrir" y "Retos").
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-border/60 text-xs font-semibold text-terracotta flex items-center gap-1">
+                        <span>Mayor Engagement Orgánico</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Format 2 -->
+                <div class="partner-card p-6 rounded-3xl border border-stone-border bg-white flex flex-col justify-between hover:border-olive shadow-xs hover:shadow-lg transition-all duration-300">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-olive/10 text-olive flex items-center justify-center">
+                            <i data-lucide="layout-template" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-outfit text-xl font-bold text-charcoal">Banners & Espacios Nativos</h3>
+                        <p class="text-stone-muted text-xs sm:text-sm leading-relaxed">
+                            Publicidad no invasiva perfectamente adaptada al diseño Japandi, con segmentación por país, categorías de interés y tipo de viaje.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-border/60 text-xs font-semibold text-olive flex items-center gap-1">
+                        <span>Alta Visibilidad & CTR</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Format 3 -->
+                <div class="partner-card p-6 rounded-3xl border border-stone-border bg-white flex flex-col justify-between hover:border-mist shadow-xs hover:shadow-lg transition-all duration-300">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-mist/20 text-charcoal flex items-center justify-center">
+                            <i data-lucide="gift" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-outfit text-xl font-bold text-charcoal">Recompensas por Metas de Ahorro</h3>
+                        <p class="text-stone-muted text-xs sm:text-sm leading-relaxed">
+                            Premia a los usuarios con un beneficio exclusivo o cupón en el instante exacto en que completan el ahorro para su escapada.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-border/60 text-xs font-semibold text-charcoal flex items-center gap-1">
+                        <span>Conversión en Caliente</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+                <!-- Format 4 -->
+                <div class="partner-card p-6 rounded-3xl border border-stone-border bg-white flex flex-col justify-between hover:border-lavender shadow-xs hover:shadow-lg transition-all duration-300">
+                    <div class="space-y-4">
+                        <div class="w-12 h-12 rounded-2xl bg-lavender/25 text-charcoal flex items-center justify-center">
+                            <i data-lucide="handshake" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-outfit text-xl font-bold text-charcoal">Co-Branding & Eventos</h3>
+                        <p class="text-stone-muted text-xs sm:text-sm leading-relaxed">
+                            Campañas personalizadas para marcas de lifestyle, equipaje, tecnología para viajeros, tarjetas de fidelización o seguros de viaje.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-border/60 text-xs font-semibold text-charcoal flex items-center gap-1">
+                        <span>Alianzas a Medida</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Audience Profile -->
+            <div class="glass-card rounded-3xl p-8 sm:p-10 border border-stone-border bg-gradient-to-br from-white via-sand to-oat shadow-sm mb-16">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-widest text-olive">Perfil de Nuestra Audiencia</span>
+                        <h3 class="font-outfit text-2xl sm:text-3xl font-extrabold text-charcoal">
+                            Usuarios con alto poder de decisión y pasión por el ocio de calidad.
+                        </h3>
+                        <p class="text-stone-muted text-sm sm:text-base leading-relaxed">
+                            El 85% de nuestros usuarios son parejas y adultos jóvenes (22-45 años) que utilizan activamente la app para organizar sus vacaciones anuales, cenas gourmet, escapadas de fin de semana y compras clave.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-white border border-stone-border text-center">
+                            <div class="font-outfit text-2xl font-bold text-charcoal">Parejas & Grupos</div>
+                            <div class="text-xs text-stone-muted mt-1">Decisión compartida</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-stone-border text-center">
+                            <div class="font-outfit text-2xl font-bold text-terracotta">Ahorro Activo</div>
+                            <div class="text-xs text-stone-muted mt-1">Presupuesto asignado</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-stone-border text-center">
+                            <div class="font-outfit text-2xl font-bold text-olive">Lifestyle & Viajes</div>
+                            <div class="text-xs text-stone-muted mt-1">Interés prioritario</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-stone-border text-center">
+                            <div class="font-outfit text-2xl font-bold text-charcoal">iOS Premium</div>
+                            <div class="text-xs text-stone-muted mt-1">Ecosistema Apple</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CONTACT & PARTNERSHIP FORM -->
+        <section id="contacto" class="py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            
+            <div class="glass-card rounded-[36px] p-8 sm:p-14 border border-stone-border shadow-2xl relative overflow-hidden bg-white">
+                
+                <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                    <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-olive/10 text-olive text-xs font-semibold tracking-wide uppercase">
+                        <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                        Contacto Directo
+                    </div>
+                    <h2 class="font-outfit text-3xl sm:text-4xl font-extrabold text-charcoal">
+                        Hablemos de cómo colaborar juntos
+                    </h2>
+                    <p class="text-stone-muted text-sm sm:text-base">
+                        Cuéntanos sobre tu marca, producto o propuesta de alianza. Te responderemos en menos de 24 horas.
+                    </p>
+                </div>
+
+                <!-- Form Type Selector Pills -->
+                <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8" id="inquiry-type-container">
+                    <button type="button" class="form-pill-btn active" data-type="Alianza / Partnership">
+                        <span>🤝 Alianza / Partner</span>
+                    </button>
+                    <button type="button" class="form-pill-btn" data-type="Publicidad / Anunciarse en la App">
+                        <span>📢 Anunciarse en la App</span>
+                    </button>
+                    <button type="button" class="form-pill-btn" data-type="Hoteles, Restaurantes & Turismo">
+                        <span>🏨 Turismo & Gastronomía</span>
+                    </button>
+                    <button type="button" class="form-pill-btn" data-type="Prensa o Consulta General">
+                        <span>💬 Prensa / General</span>
+                    </button>
+                </div>
+
+                <!-- Contact Form -->
+                <form id="contact-form" class="space-y-6">
+                    <input type="hidden" id="inquiry-type-input" name="tipo_consulta" value="Alianza / Partnership">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="contact-name" class="block text-xs font-bold uppercase tracking-wider text-charcoal">
+                                Nombre y Apellidos <span class="text-terracotta">*</span>
+                            </label>
+                            <input type="text" id="contact-name" name="nombre" required placeholder="Ej. Carlos García" class="w-full px-4 py-3.5 rounded-xl bg-sand border border-stone-border focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20 text-charcoal text-sm transition-all">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="contact-email" class="block text-xs font-bold uppercase tracking-wider text-charcoal">
+                                Correo Electrónico <span class="text-terracotta">*</span>
+                            </label>
+                            <input type="email" id="contact-email" name="email" required placeholder="carlos@empresa.com" class="w-full px-4 py-3.5 rounded-xl bg-sand border border-stone-border focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20 text-charcoal text-sm transition-all">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="contact-company" class="block text-xs font-bold uppercase tracking-wider text-charcoal">
+                                Empresa / Marca / Proyecto
+                            </label>
+                            <input type="text" id="contact-company" name="empresa" placeholder="Ej. Boutique Hotel & Spa" class="w-full px-4 py-3.5 rounded-xl bg-sand border border-stone-border focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20 text-charcoal text-sm transition-all">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="contact-budget" class="block text-xs font-bold uppercase tracking-wider text-charcoal">
+                                Alcance / Presupuesto Estimado
+                            </label>
+                            <select id="contact-budget" name="presupuesto" class="w-full px-4 py-3.5 rounded-xl bg-sand border border-stone-border focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20 text-charcoal text-sm transition-all">
+                                <option value="A explorar">A explorar / Proponer idea</option>
+                                <option value="500€ - 2.000€">500€ - 2.000€</option>
+                                <option value="2.000€ - 5.000€">2.000€ - 5.000€</option>
+                                <option value="+5.000€">+5.000€ (Campaña Completa)</option>
+                                <option value="Co-marketing / Canje">Co-marketing / Alianza de contenido</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="contact-message" class="block text-xs font-bold uppercase tracking-wider text-charcoal">
+                            Detalles de la propuesta o consulta <span class="text-terracotta">*</span>
+                        </label>
+                        <textarea id="contact-message" name="mensaje" rows="4" required placeholder="Cuéntanos brevemente qué te gustaría proponer o qué objetivos te gustaría alcanzar con Somdai..." class="w-full px-4 py-3.5 rounded-xl bg-sand border border-stone-border focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20 text-charcoal text-sm transition-all"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                        <div class="text-xs text-stone-muted flex items-center gap-2">
+                            <i data-lucide="lock" class="w-4 h-4 text-olive"></i>
+                            <span>Tus datos son tratados con total confidencialidad.</span>
+                        </div>
+                        <button type="submit" id="submit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-charcoal text-sand hover:bg-black font-bold text-sm shadow-md hover:shadow-xl transition-all duration-300">
+                            <span>Enviar Propuesta</span>
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                </form>
+
+                <div class="mt-10 pt-6 border-t border-stone-border/60 text-center text-xs text-stone-muted flex flex-col sm:flex-row items-center justify-center gap-2">
+                    <span>¿Prefieres escribirnos directamente por email?</span>
+                    <a href="mailto:pablo@okanpro.com" class="font-bold text-charcoal hover:text-terracotta flex items-center gap-1 underline underline-offset-4">
+                        <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                        pablo@okanpro.com
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-peach/40 text-charcoal text-xs font-semibold tracking-wide uppercase">
+                    <i data-lucide="heart" class="w-3.5 h-3.5 text-terracotta"></i>
+                    Comunidad
+                </div>
+                <h2 class="font-outfit text-3xl sm:text-4xl font-extrabold text-charcoal">
+                    Lo que dicen quienes ya comparten sus sueños
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-8 rounded-3xl bg-white border border-stone-border shadow-xs space-y-4">
+                    <div class="flex text-amber-500 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                    </div>
+                    <p class="text-stone-muted text-sm italic leading-relaxed">
+                        "Mi novio y yo siempre decíamos 'tenemos que ir a tal sitio' y luego se olvidaba. Con Somdai tenemos nuestro fondo para Islandia y cada semana añadimos un nuevo plan."
+                    </p>
+                    <div class="pt-2 border-t border-stone-border/50 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-terracotta/20 text-terracotta font-bold flex items-center justify-center text-xs">
+                            LC
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-charcoal">Laura & Carlos</div>
+                            <div class="text-[11px] text-stone-muted">Madrid, España</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-white border border-stone-border shadow-xs space-y-4">
+                    <div class="flex text-amber-500 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                    </div>
+                    <p class="text-stone-muted text-sm italic leading-relaxed">
+                        "El mapa rascable y los retos de estrellas Michelin son una joya. El diseño es súper limpio y transmite calma. Se ha vuelto una app imprescindible."
+                    </p>
+                    <div class="pt-2 border-t border-stone-border/50 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-olive/20 text-olive font-bold flex items-center justify-center text-xs">
+                            DR
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-charcoal">David R.</div>
+                            <div class="text-[11px] text-stone-muted">Barcelona, España</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-white border border-stone-border shadow-xs space-y-4">
+                    <div class="flex text-amber-500 gap-1">
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+                    </div>
+                    <p class="text-stone-muted text-sm italic leading-relaxed">
+                        "Lo mejor es poder crear Tribus con mis amigos de viaje. Todos aportamos ideas y vemos cuánto nos falta ahorrar para el viaje de verano."
+                    </p>
+                    <div class="pt-2 border-t border-stone-border/50 flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-lavender/40 text-charcoal font-bold flex items-center justify-center text-xs">
+                            SM
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-charcoal">Sofía Morales</div>
+                            <div class="text-[11px] text-stone-muted">Ciudad de México</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14 space-y-3">
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-stone-border/60 text-charcoal text-xs font-semibold tracking-wide uppercase">
+                    <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                    Dudas Habituales
+                </div>
+                <h2 class="font-outfit text-3xl sm:text-4xl font-extrabold text-charcoal">
+                    Preguntas Frecuentes
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item rounded-2xl bg-white border border-stone-border overflow-hidden">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-charcoal text-base">
+                        <span>¿Somdai es gratis para descargar en iOS?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-stone-muted transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-stone-muted text-sm leading-relaxed border-t border-stone-border/40 pt-3">
+                        Sí, Somdai se puede descargar de forma totalmente gratuita desde la App Store de Apple para iPhone y iPad con iOS 17 en adelante.
+                    </div>
+                </div>
+
+                <div class="faq-item rounded-2xl bg-white border border-stone-border overflow-hidden">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-charcoal text-base">
+                        <span>¿Cómo funciona la sincronización en pareja o grupos?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-stone-muted transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-stone-muted text-sm leading-relaxed border-t border-stone-border/40 pt-3">
+                        Cada usuario tiene un código de vinculación único. Simplemente compartes tu código con tu pareja o amigos y al instante compartirán la misma lista, metas de ahorro y álbum de recuerdos en tiempo real.
+                    </div>
+                </div>
+
+                <div class="faq-item rounded-2xl bg-white border border-stone-border overflow-hidden">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-charcoal text-base">
+                        <span>¿Cómo puedo anunciar mi hotel, marca o experiencia en Somdai?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-stone-muted transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-stone-muted text-sm leading-relaxed border-t border-stone-border/40 pt-3">
+                        Puedes rellenar el formulario de la sección superior o escribirnos directamente a <strong>pablo@okanpro.com</strong>. Evaluamos cada propuesta para garantizar que encaje armónicamente con la calidad y estética de nuestra comunidad.
+                    </div>
+                </div>
+
+                <div class="faq-item rounded-2xl bg-white border border-stone-border overflow-hidden">
+                    <button class="faq-toggle w-full p-5 text-left flex items-center justify-between gap-4 font-bold text-charcoal text-base">
+                        <span>¿Qué pasa con la privacidad de mis metas y fotos?</span>
+                        <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-stone-muted transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-stone-muted text-sm leading-relaxed border-t border-stone-border/40 pt-3">
+                        Tus datos, fotos y metas están estrictamente protegidos y solo son visibles para ti y las personas que autorices explícitamente a vincularse contigo. Cumplimos al 100% con las estrictas directrices de privacidad de Apple.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL DOWNLOAD CTA BANNER -->
+        <section id="descargar" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="rounded-[40px] bg-charcoal text-sand p-10 sm:p-16 text-center relative overflow-hidden shadow-2xl">
+                
+                <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-terracotta/20 blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-olive/20 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-3xl mx-auto space-y-6">
+                    <img src="assets/images/appicon.png" alt="Somdai" class="w-16 h-16 rounded-2xl mx-auto shadow-md">
+                    <h2 class="font-outfit text-3xl sm:text-5xl font-extrabold tracking-tight">
+                        Empieza hoy a tachar sueños de tu lista.
+                    </h2>
+                    <p class="text-stone-300 text-base sm:text-lg max-w-xl mx-auto">
+                        Disponible de forma gratuita en la App Store. Descárgala ahora y sincroniza tu primera aventura.
+                    </p>
+                    <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="https://apps.apple.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-sand text-charcoal hover:bg-white font-bold text-base shadow-xl hover:scale-105 transition-all duration-300">
+                            <i data-lucide="apple" class="w-6 h-6"></i>
+                            <span>Descargar en App Store</span>
+                        </a>
+                        <a href="#contacto" class="inline-flex items-center gap-2 px-6 py-4 rounded-2xl border border-stone-600 text-sand hover:border-sand font-semibold text-base transition-colors">
+                            <span>Propuesta Comercial</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-stone-border bg-oat/40 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 items-center justify-between">
+            
+            <div class="md:col-span-5 space-y-3">
+                <div class="flex items-center gap-3">
+                    <img src="assets/images/appicon.png" alt="Somdai" class="w-8 h-8 rounded-lg">
+                    <span class="font-outfit text-xl font-bold text-charcoal">Somdai.</span>
+                </div>
+                <p class="text-xs text-stone-muted max-w-sm">
+                    La aplicación definitiva para crear listas de deseos compartidas, ahorrar para tus viajes y coleccionar recuerdos inolvidables en pareja o con amigos.
+                </p>
+            </div>
+
+            <div class="md:col-span-4 flex flex-wrap gap-6 text-xs text-stone-muted font-medium">
+                <a href="privacy.html" class="hover:text-charcoal transition-colors">Política de Privacidad</a>
+                <a href="terms.html" class="hover:text-charcoal transition-colors">Términos de Servicio</a>
+                <a href="#partners" class="hover:text-terracotta transition-colors font-semibold">Marcas & Anunciantes</a>
+                <a href="mailto:pablo@okanpro.com" class="hover:text-charcoal transition-colors">Contacto</a>
+            </div>
+
+            <div class="md:col-span-3 text-left md:text-right text-xs text-stone-muted space-y-1">
+                <div>© 2026 Somdai / Okanpro.</div>
+                <div class="text-[11px]">Todos los derechos reservados. Diseñado con calma Japandi.</div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Success Confirmation Modal -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-charcoal/40 backdrop-blur-sm hidden">
+        <div class="glass-card bg-white rounded-3xl p-8 max-w-md w-full text-center space-y-4 shadow-2xl border border-stone-border transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-olive/15 text-olive flex items-center justify-center mx-auto">
+                <i data-lucide="check" class="w-8 h-8"></i>
+            </div>
+            <h3 class="font-outfit text-2xl font-bold text-charcoal">¡Mensaje Enviado con Éxito!</h3>
+            <p class="text-stone-muted text-sm leading-relaxed" id="modal-response-text">
+                Gracias por tu interés en Somdai. Hemos recibido tu propuesta y nuestro equipo se pondrá en contacto contigo a la brevedad.
+            </p>
+            <button id="close-modal-btn" class="w-full py-3.5 rounded-xl bg-charcoal text-sand font-bold text-sm hover:bg-black transition-colors">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
